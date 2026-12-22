@@ -18,6 +18,26 @@ const editable = (key: CollectionKey): readonly Field[] => COLLECTIONS[key].fiel
 /** Settings with a sentence or an address in them get two columns of room. */
 const LONG = new Set(['Promo text', 'Booking URL', 'Booking line', 'Several loads line', 'Photo prompt', 'Photo message', 'Empty message', 'Estimate note']);
 
+const NOTES: Record<CollectionKey, readonly [string, string][]> = {
+  pieces: [
+    ['Shelf area', 'Square inches one piece takes, with a gap around it.'],
+    ['Height class', 'Short blocks one shelf level, Tall two, Extra tall three.'],
+    ['Surcharge', 'Added for every piece of this kind. 0 for none.'],
+    ['Aliases', 'Other words visitors type for the piece, with commas in between.'],
+  ],
+  'kiln-tiers': [
+    ['Shelves', 'How many shelves this size holds. 0.5 is half a shelf.'],
+    ['Price', 'Numbers only, without a currency sign.'],
+    ['Booking service', 'The service visitors are told to choose on the booking page.'],
+  ],
+  extras: [
+    ['Charge type', 'Percent is taken from size and surcharges together. Flat is a fixed fee.'],
+    ['Amount', '40 is 40 percent or a fee of 40, depending on Charge type.'],
+    ['Kiln effect', 'Glaze dips the pieces in the drawing. Heat makes the kiln glow hotter.'],
+  ],
+  'estimator-settings': [],
+};
+
 const nameOf = (row: Row, index: number): string => [row.Name, `row ${index + 1}`].find(Boolean) ?? '';
 
 /** One input per field type, matching what Webflow offers for that type. */
@@ -70,11 +90,12 @@ export function renderContentEditor(key: CollectionKey, store: ContentStore, don
   <div class="actions">
     <button class="primary" name="action" value="save">Save</button>
     ${!single && html`<button name="action" value="add">Add a row</button>`}
-    <button formaction="/cms/reset" formnovalidate>Reset</button>
+    <button name="action" value="reset" formnovalidate>Reset</button>
     <p role="status">${MESSAGES[done] ?? (edited.length ? `Changed since the last reset: ${edited.join(', ')}.` : 'Nothing changed since the last reset.')}</p>
   </div>
   ${single ? settingsForm(rows[0] ?? {}) : table(key, rows)}
 </form>
+<dl class="notes">${NOTES[key].map(([field, note]) => html`<div><dt>${field}</dt><dd>${note}</dd></div>`)}</dl>
 </main>`,
   });
 }

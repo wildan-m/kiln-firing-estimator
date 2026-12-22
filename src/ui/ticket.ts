@@ -65,13 +65,9 @@ export function createTicket(
           ? [h(
               'div',
               { class: 'ke-unpriced' },
-              h(
-                'p',
-                {},
-                `Not in this price: ${unpriced.map(({ text, quantity }) => `${quantity} x ${text}`).join(', ')}. `,
-                h('button', { type: 'button', class: 'ke-link', click: forget }, 'Leave out'),
-              ),
+              h('p', {}, `Not in this price: ${unpriced.map(({ text, quantity }) => `${quantity} x ${text}`).join(', ')}`),
               settings.textNumber && photoButton(),
+              h('button', { type: 'button', class: 'ke-link', click: forget }, 'Leave out'),
             )]
           : []),
         ...(estimate && bookingHref

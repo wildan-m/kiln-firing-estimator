@@ -52,6 +52,10 @@ describe('quantities', () => {
     ['mugs: 3', '3 Mug'],
     ['mugs 3', '3 Mug'],
     ['0 mugs, 2 vases', '2 Vase'],
+    ['0 mugs', ''],
+    ['1.5 mugs', '2 Mug'],
+    ['2 mugs. 3 vases.', '2 Mug, 3 Vase'],
+    ['mugs 3, vases 2', '3 Mug, 2 Vase'],
   ])('reads %j as %s', (text, expected) => {
     expect(read(text)).toBe(expected);
   });
@@ -106,6 +110,26 @@ describe('pieces that are not in the collection', () => {
     ['\u043a\u0440\u0443\u0436\u043a\u0430', '1 ?\u043a\u0440\u0443\u0436\u043a\u0430'],
   ])('reads %j as %s', (text, expected) => {
     expect(read(text)).toBe(expected);
+  });
+
+  it.each([
+    ['a large bowl with a lid', '1 Large bowl'],
+    ['a mug with two handles and 3 vases', '1 Mug, 3 Vase'],
+    ['2 plates for a friend, a teapot', '2 Dinner plate, 1 Teapot'],
+    ['how much does it cost to fire 3 mugs', '3 Mug'],
+    ['price for 3 mugs', '3 Mug'],
+    ['quote for a teapot please', '1 Teapot'],
+    ['a garden gnome with a very long hat, 2 lamp bases', '1 ?garden gnome, 2 ?lamp bases'],
+    ['a dish with 2 cups for tea', '1 Dish, 2 Mug'],
+    ['mugs for my sister x 3', '3 Mug'],
+    ['a vase in 2 parts', '1 Vase'],
+  ])('takes the words around the pieces in %j for what they are', (text, expected) => {
+    expect(read(text)).toBe(expected);
+  });
+
+  it('shortens very long text it cannot place', () => {
+    const [item] = parseEntry('x'.repeat(500), pieces).unknown;
+    expect(item?.text).toBe(`${'x'.repeat(57)}...`);
   });
 
   it('finds nothing in blank text', () => {

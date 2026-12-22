@@ -11,6 +11,7 @@
   --glaze: var(--kiln-accent, #1f429b);
   --ground: var(--kiln-ground, #d5a98c);
   --deep: color-mix(in srgb, var(--glaze), #000 30%);
+  --coat: color-mix(in srgb, var(--glaze), #5f8cff 28%);
   --edge: color-mix(in srgb, var(--ground), var(--ink) 38%);
   --ke-body: #e2b394;
   --ke-open: #b27755;
@@ -19,7 +20,8 @@
 }
 /* The bar at the bottom of small screens stays outside: some browsers pin fixed elements to a size container. */
 .ke-body { container-type: inline-size; }
-#kiln-estimator:not(.ke) { min-height: 36rem; }
+/* Room for the estimator while the page loads, so nothing below it jumps. */
+@media (scripting: enabled) { #kiln-estimator:not(.ke) { min-height: 36rem; } }
 
 :is(.ke, .ke-dialog, .ke-check) :where(*) { box-sizing: border-box; }
 :is(.ke, .ke-dialog, .ke-check) :where(p, ul, ol, dl, dd, dt, h2, figure, fieldset, blockquote):not(:where(.ke-intro *)) {
@@ -32,6 +34,8 @@
 
 /* Drawings */
 .ke-clay { fill: var(--ke-body); }
+.ke-top { fill: var(--ke-top, var(--ke-body)); }
+.ke-foot { fill: var(--ke-foot, var(--ke-body)); }
 .ke-open { fill: var(--ke-open); }
 .ke-line { fill: none; }
 .ke-clay, .ke-open, .ke-line { stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -59,7 +63,7 @@
 
 /* One message line: promo, what was added, or what has no price yet */
 .ke-message { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; font-size: .9375rem; }
-.ke-message p { flex: 1; }
+.ke-message p { flex: 1; overflow-wrap: anywhere; }
 .ke-promo:not(:empty)::before { content: ""; flex: none; width: .75rem; height: 1rem; border-radius: .2rem; background: linear-gradient(var(--glaze) 64%, var(--paper) 0); border: 1.5px solid var(--ink); }
 .ke-added { font-weight: 600; }
 .ke-ask { padding: .375rem .375rem .375rem .875rem; background: var(--paper); border-radius: .625rem; box-shadow: inset .3rem 0 0 var(--glaze); line-height: 1.25; }
@@ -142,9 +146,9 @@
 .ke-shelf-top { fill: #a58a74; stroke: var(--ink); stroke-width: 1.2; }
 .ke-shelf { fill: #f2e8d8; stroke: var(--ink); stroke-width: 1.5; }
 .ke-posts { fill: #c9b59b; stroke: var(--ink); stroke-width: 1.2; }
-.ke-coat { stop-color: color-mix(in srgb, var(--glaze), #5f8cff 28%); }
+.ke-coat { stop-color: var(--coat); }
 .ke-bare { stop-color: #e2b394; }
-.ke-glaze .ke-kiln { --ke-body: url(#ke-dip); --ke-open: var(--deep); }
+.ke-glaze .ke-kiln { --ke-body: url(#ke-dip); --ke-top: var(--coat); --ke-foot: #e2b394; --ke-open: var(--deep); }
 .ke-level use { transition: transform .35s; animation: ke-drop .4s cubic-bezier(.3, 1.3, .5, 1); }
 .ke-level g:nth-of-type(1) { filter: brightness(.82); }
 .ke-level g:nth-of-type(2) { filter: brightness(.87); }
@@ -181,13 +185,13 @@
 .ke-lines small { display: block; font-size: .8125rem; font-weight: 400; color: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
 .ke-lines .ke-sum { border-top: 2px solid var(--ink); }
 .ke-sum dt, .ke-sum dd { font-weight: 700; }
-.ke-unpriced { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; font-size: .875rem; }
-.ke-unpriced p { flex: 1; overflow-wrap: anywhere; }
+.ke-unpriced { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .75rem; font-size: .875rem; }
+.ke-unpriced p { flex: 1 1 100%; overflow-wrap: anywhere; }
 .ke-link { min-height: 1.5rem; padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; background: none; border: 0; cursor: pointer; }
 .ke-stub { position: relative; display: grid; gap: .625rem; margin: 1rem -1.25rem -1.25rem; padding: .875rem 1.25rem 1.25rem; border-top: 2px dashed var(--edge); font-size: .9375rem; }
 .ke-stub::before, .ke-stub::after { content: ""; position: absolute; top: -.5rem; left: -.5rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--ground); }
 .ke-stub::after { left: auto; right: -.8rem; width: 1.3rem; }
-.ke-closed { padding: 1.5rem; font-size: 1.125rem; }
+.ke .ke-closed { max-width: 35rem; margin-top: 1rem; padding: 1rem 1.25rem; font-size: 1.125rem; font-weight: 600; background: var(--paper); border-radius: .625rem; box-shadow: inset .3rem 0 0 var(--glaze); }
 
 /* Photo dialog */
 .ke-dialog { width: min(40rem, calc(100vw - 2rem)); max-width: none; padding: 1.75rem; background: var(--paper); border: 0; border-radius: .875rem; font-size: 1rem; }
@@ -196,7 +200,7 @@
 .ke-dialog h2 { font-size: 1.625rem; font-weight: 800; line-height: 1.15; }
 .ke-dialog ol { margin: .75rem 0; padding-left: 1.25rem; list-style: decimal; display: grid; gap: .375rem; }
 .ke-dialog li { list-style: inherit; }
-.ke-dialog blockquote { margin: .5rem 0 .75rem; padding: .75rem .875rem; font-size: .9375rem; border-radius: .875rem .875rem .875rem .125rem; background: color-mix(in srgb, var(--ground) 45%, var(--paper)); }
+.ke-dialog blockquote { overflow-wrap: anywhere; margin: .5rem 0 .75rem; padding: .75rem .875rem; font-size: .9375rem; border-radius: .875rem .875rem .875rem .125rem; background: color-mix(in srgb, var(--ground) 45%, var(--paper)); }
 .ke-qr { display: block; width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: .625rem; }
 .ke-qr path { fill: #000; }
 .ke-close { position: absolute; top: .5rem; right: .5rem; width: 2.5rem; height: 2.5rem; background: none; border: 0; border-radius: .5rem; cursor: pointer; }
@@ -212,6 +216,7 @@
 .ke-check table { width: 100%; border-collapse: collapse; }
 .ke-check :is(th, td) { padding: .3rem .75rem .3rem 0; text-align: left; vertical-align: top; border-top: 1px solid #ddd; }
 .ke-check td:nth-child(2) { white-space: nowrap; }
+.ke-check [data-status='skipped'] { background: #fff0c9; }
 
 .ke-bar { display: none; }
 

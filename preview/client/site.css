@@ -13,7 +13,7 @@
   --rings: repeating-linear-gradient(177deg, #ffffff00 0 9px, #ffffff17 10px 11px, #7a45290f 13px 14px, #ffffff00 16px 23px);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink); background: var(--slip); font: 1.0625rem/1.5 'Bricolage Grotesque Variable', 'Avenir Next', 'Segoe UI', sans-serif;
   font-optical-sizing: auto;

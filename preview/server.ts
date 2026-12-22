@@ -41,16 +41,16 @@ async function saveContent(key: string, request: IncomingMessage, response: Serv
     send(response, 403, 'Forms are only accepted from this page.');
     return;
   }
-  if (key === 'reset') {
-    store.reset();
-    redirect(response, '/cms/pieces?done=reset');
-    return;
-  }
   if (!isCollection(key)) {
     send(response, 404, 'Not found');
     return;
   }
   const form = await readBody(request);
+  if (form.get('action') === 'reset') {
+    store.reset();
+    redirect(response, `/cms/${key}?done=reset`);
+    return;
+  }
   const rows = readForm(key, form);
   const adding = form.get('action') === 'add';
   store.save(key, adding ? [...rows, emptyRow(key)] : rows);

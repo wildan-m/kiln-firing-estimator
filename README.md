@@ -122,8 +122,9 @@ The preview server is for development only. Do not put it on the internet: the c
 
 ## Test data
 
-Fernhollow Clay Studio, its prices, its phone number and its booking address are fictional test data. The phone
-number is from the range reserved for fiction, and the booking address uses the reserved domain `.test`.
+All people and records are fictional test data. That includes Fernhollow Clay Studio, its prices, its phone number
+and its booking address. The phone number is from the range reserved for fiction, and the booking address uses the
+reserved domain `.test`.
 
 ## License
 

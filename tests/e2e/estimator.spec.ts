@@ -58,6 +58,11 @@ test('can be used with the keyboard alone', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Remove one mug' })).toBeFocused();
   await page.keyboard.press('Space');
   await expect(page.getByRole('button', { name: 'Mug, 1 in the kiln' })).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: 'Mug. Add one' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Empty the kiln' }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Mug. Add one' })).toBeFocused();
 });
 
 test('turns a piece without a price into a text message by QR code', async ({ page }) => {

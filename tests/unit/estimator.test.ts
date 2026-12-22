@@ -106,7 +106,7 @@ describe('a piece without a price', () => {
     open();
     type('2 mugs and a garden gnome');
     expect(textOf('.ke-message')).toBe('Added 2 mugs. We have not priced "garden gnome" yet. Text us a photo and we will reply with a price.Text us a photo');
-    expect(textOf('.ke-unpriced p')).toBe('Not in this price: 1 x garden gnome. Leave out');
+    expect(textOf('.ke-unpriced p')).toBe('Not in this price: 1 x garden gnome');
     find('.ke-photo').click();
     expect(textOf('dialog blockquote')).toBe('Hi Fernhollow, can you price this for firing: 1 x garden gnome? Photo attached.');
     expect(document.querySelector('dialog .ke-qr path')).not.toBeNull();
@@ -167,6 +167,12 @@ describe('content from the collections', () => {
     expect(document.body.innerHTML).toBe('<p>About us</p>');
   });
 
+  it('builds once when the embed is on the page twice', () => {
+    open();
+    start();
+    expect(document.querySelectorAll('.ke-entry')).toHaveLength(1);
+  });
+
   it('survives a damaged session', () => {
     sessionStorage.setItem('kiln-estimator', '{"load":7,"extras":[null],"campaign":"x"}');
     open();
@@ -224,5 +230,24 @@ describe('tracking', () => {
     expect(events().filter(({ event }) => event === 'kiln_estimate_shown')).toHaveLength(0);
     vi.advanceTimersByTime(1000);
     expect(events().filter(({ event }) => event === 'kiln_estimate_shown')).toHaveLength(1);
+  });
+});
+
+describe('the kiln drawing', () => {
+  it('stands every post on a shelf, also beside a piece that cuts through the shelves', () => {
+    open();
+    type('2 floor vases, a planter and 3 mugs');
+    const levels = [...document.querySelectorAll('.ke-level')].map((level) => {
+      const numbers = (selector: string): number[] =>
+        (level.querySelector(selector)?.getAttribute('d') ?? '').match(/(?<=M)[\d.]+|(?<=H)[\d.]+/g)?.map(Number) ?? [];
+      return { posts: numbers('.ke-posts'), end: numbers('.ke-shelf')[1] ?? 0 };
+    });
+    expect(new Set(levels.map(({ end }) => end)).size).toBeGreaterThan(1);
+    levels.forEach(({ posts, end }, index) => {
+      for (const post of posts) {
+        expect(post).toBeLessThan(end);
+        expect(post).toBeLessThan(levels[index + 1]?.end ?? 0);
+      }
+    });
   });
 });

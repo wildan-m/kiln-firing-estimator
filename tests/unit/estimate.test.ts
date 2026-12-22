@@ -85,6 +85,12 @@ describe('more than one kiln load', () => {
     expect(result.roomLeft).toBe(0);
   });
 
+  it('counts a rest that needs the largest tier as one more of it', () => {
+    const result = estimate(times(3500, crumb));
+    expect(result.lines).toEqual([{ label: '2 x Full kiln', detail: '', amount: 400 }]);
+    expect(result).toMatchObject({ loads: 2, total: 400, roomLeft: 500, service: 'Full kiln firing' });
+  });
+
   it('prices a full kiln from the largest tier left when the full kiln tier is missing', () => {
     const content = catalog();
     content.tiers.pop();
@@ -171,7 +177,7 @@ describe('empty and unusual content', () => {
 
   it('works with a single tier', () => {
     const content = { ...catalog(), tiers: [tier('Kiln share', 1, 30)] };
-    expect(estimateLoad(times(900, crumb), [], content)).toMatchObject({ title: '2 x Kiln share + Kiln share', total: 90 });
+    expect(estimateLoad(times(900, crumb), [], content)).toMatchObject({ title: '3 x Kiln share', total: 90 });
   });
 });
 

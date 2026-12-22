@@ -32,7 +32,9 @@ export function start(): void {
   if (query.has('estimator-check')) {
     showContentCheck(reports, mount ? [] : [`No element with the ID ${MOUNT} is on this page, so the estimator has no place to show.`]);
   }
-  if (!mount) return;
+  // A second embed on the same page finds the work done.
+  if (!mount || mount.classList.contains('ke')) return;
+  mount.classList.add('ke');
   if (catalog) build(mount, catalog);
   else mount.append(h('p', { class: 'ke-closed' }, 'Our price list is being updated. Please contact the studio for a price.'));
 }
@@ -125,17 +127,20 @@ function build(mount: HTMLElement, catalog: Catalog): void {
   );
 
   const tiles = createTiles(pieces, tap, takeOut);
+  /** The button just used is about to disappear. Focus moves to the first tile without scrolling the page. */
+  const refocus = (): void => tiles.element.querySelector('button')?.focus({ preventScroll: true });
   const kiln = createKiln(catalog, () => {
     load = [];
     unpriced = [];
     showPromo();
     update('The kiln is empty.');
+    refocus();
   });
   const ticket = createTicket(catalog, onBook('ticket'), photoButton, () => {
     unpriced = [];
     showPromo();
     update();
-    input.focus();
+    refocus();
   });
 
   const extraBoxes = extras.map((extra: Extra) => h(
@@ -189,7 +194,6 @@ function build(mount: HTMLElement, catalog: Catalog): void {
     }, SETTLED);
   }
 
-  mount.classList.add('ke');
   const intro = h('div', { class: 'ke-intro' }, ...mount.childNodes);
   mount.replaceChildren(
     drawn(`<svg class="ke-hidden" aria-hidden="true">${DRAWING_SHEET}</svg>`),

@@ -16,7 +16,16 @@ export function createTiles(pieces: readonly Piece[], add: (piece: Piece) => voi
     const { id, ratio } = drawingOf(piece.icon);
     const name = piece.name.toLowerCase();
     const count = h('span', { class: 'ke-count' });
-    const less = h('button', { type: 'button', class: 'ke-less', 'aria-label': `Remove one ${name}`, click: () => { remove(piece); } });
+    const less = h('button', {
+      type: 'button',
+      class: 'ke-less',
+      'aria-label': `Remove one ${name}`,
+      click: () => {
+        remove(piece);
+        // With the last piece gone this button disappears, so keyboard focus goes back to the tile.
+        if (!tile.classList.contains('ke-on')) main.focus();
+      },
+    });
     const more = h('button', { type: 'button', class: 'ke-more', 'aria-label': `Add one more ${name}`, click: () => { add(piece); } });
     // Bigger pieces get a bigger drawing, softened so that a mug next to a platter is still easy to see.
     const width = Math.round(34 + 46 * Math.sqrt(piece.area / widest));

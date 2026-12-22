@@ -70,11 +70,12 @@ export function createKiln({ tiers, settings }: Catalog, empty: () => void): Kil
     shelves.forEach(({ parts: [posts, top, front] }, level) => {
       const y = FLOOR - level * step;
       const end = WALL + WIDTH * (reach[level] ?? 1);
-      const above = WALL + WIDTH * (reach[level + 1] ?? 1);
+      // The right post stands on this shelf and holds the next one, so it goes where both of them reach.
+      const post = Math.min(end, WALL + WIDTH * (reach[level + 1] ?? 1)) - 22;
       top?.setAttribute('d', `M${WALL} ${y}H${end}l-9-${DEEP}H${WALL + 9}z`);
       front?.setAttribute('d', `M${WALL} ${y}H${end}v6H${WALL}z`);
       posts?.setAttribute('d', level + 1 < levels
-        ? [WALL + 14, above - 22].map((x) => `M${x} ${y - DEEP + 3}v-${step - DEEP - 3}h8v${step - DEEP - 3}z`).join('')
+        ? [WALL + 14, post].map((x) => `M${x} ${y - DEEP + 3}v-${step - DEEP - 3}h8v${step - DEEP - 3}z`).join('')
         : '');
     });
 

@@ -68,6 +68,16 @@ test('rows can be added and removed', async ({ page }) => {
   await expect(ticket(page)).toContainText('1 x Bird bath');
 });
 
+test('reset brings the committed content back and stays on the tab', async ({ page }) => {
+  await page.goto('/cms/extras');
+  await page.getByLabel('Amount, Rush').fill('90');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('status')).toContainText('Saved.');
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page).toHaveURL(/\/cms\/extras\?done=reset$/);
+  await expect(page.getByLabel('Amount, Rush')).toHaveValue('25');
+});
+
 test('forms from another website are refused', async ({ request }) => {
   const response = await request.post('/cms/kiln-tiers', { headers: { origin: 'https://other-site.test' }, form: { '0.Price': '1' } });
   expect(response.status()).toBe(403);

@@ -40,3 +40,12 @@ for (const path of ['/?estimator-check', '/cms/pieces', '/cms/estimator-settings
     expect(await scanPage(page)).toEqual([]);
   });
 }
+
+for (const path of ['/', '/?estimator-check', '/cms/pieces', '/cms/kiln-tiers', '/cms/extras', '/cms/estimator-settings', '/booking?service=Half%20kiln%20firing']) {
+  test(`${path} fits a phone without sideways scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const wider = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(wider).toBe(0);
+  });
+}

@@ -55,9 +55,12 @@ export function estimateLoad(load: readonly Piece[], chosen: readonly Extra[], {
     total = toCents(total + amount);
   };
 
-  if (whole > 1 || (whole && partial)) add(`${whole} x ${largest.name}`, whole * largest.price);
-  else if (whole) add(largest.name, largest.price);
-  if (partial) add(partial.name, partial.price);
+  // A rest that needs the largest size too counts as one more of it: "2 x Full kiln".
+  const kilns = partial === largest ? whole + 1 : whole;
+  const smaller = partial === largest ? undefined : partial;
+  if (kilns > 1 || (kilns && smaller)) add(`${kilns} x ${largest.name}`, kilns * largest.price);
+  else if (kilns) add(largest.name, largest.price);
+  if (smaller) add(smaller.name, smaller.price);
   const sizes = lines.map(({ label }) => label).join(' + ');
 
   const special = load.filter((piece) => piece.surcharge > 0);

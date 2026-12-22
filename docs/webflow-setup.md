@@ -219,7 +219,7 @@ the visitor lands. Paste the embed on other landing pages too: without the Div B
 
 | Limit | What it means for the estimator | Source |
 | --- | --- | --- |
-| 50,000 characters in a Code Embed | The embed uses about 46,000. `npm run size` checks it | [Webflow update](https://webflow.com/updates/increased-custom-code-character-limit) |
+| 50,000 characters in a Code Embed | The embed uses about 47,500. `npm run size` checks it | [Webflow update](https://webflow.com/updates/increased-custom-code-character-limit) |
 | 100 items in a Collection List | Room for 100 pieces. For more, add a second list with the same attribute and an offset of 100 | [Collection List settings](https://developers.webflow.com/designer/reference/element-settings/collection-list-settings) |
 | 40 Collection Lists on a page | The estimator uses four | [Content limits](https://help.webflow.com/hc/en-us/articles/33961370432275-Dynamic-content-limits) |
 | 60 fields in a collection | Estimator Settings has 26 | [Webflow developers](https://developers.webflow.com/data/docs/working-with-the-cms/manage-collections-and-items) |
