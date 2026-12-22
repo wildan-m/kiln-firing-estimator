@@ -1,0 +1,17 @@
+Name,Slug,Plural,Aliases,Shelf area,Height class,Surcharge,Icon,Order,Hidden
+Mug,mug,Mugs,"cup, coffee mug, coffee cup, teacup",20,Short,0,Mug,1,false
+Tumbler,tumbler,Tumblers,"beaker, wine cup, handleless cup",14,Short,0,Tumbler,2,false
+Small bowl,small-bowl,Small bowls,"bowl, cereal bowl, soup bowl, rice bowl",30,Short,0,Bowl,3,false
+Large bowl,large-bowl,Large bowls,"serving bowl, salad bowl, mixing bowl, big bowl",90,Short,2,Bowl,4,false
+Side plate,side-plate,Side plates,"small plate, salad plate, saucer",56,Short,0,Plate,5,false
+Dinner plate,dinner-plate,Dinner plates,"plate, large plate",110,Short,0,Plate,6,false
+Platter,platter,Platters,"serving dish, tray, oval dish",190,Short,4,Platter,7,false
+Teapot,teapot,Teapots,coffee pot,64,Short,3,Teapot,8,false
+Pitcher,pitcher,Pitchers,"jug, water jug, milk jug",42,Tall,2,Pitcher,9,false
+Lidded jar,lidded-jar,Lidded jars,"jar, canister, cookie jar, storage jar",44,Tall,2,Jar,10,false
+Planter,planter,Planters,"plant pot, flower pot, cachepot",72,Tall,2,Planter,11,false
+Vase,vase,Vases,"flower vase, bud vase",36,Tall,1,Vase,12,false
+Floor vase,floor-vase,Floor vases,"tall vase, umbrella stand",100,Extra tall,8,Floor vase,13,false
+Tile,tile,Tiles,"coaster, trivet",18,Short,0.5,Tile,14,false
+Figurine,figurine,Figurines,"figure, statue, ornament, small sculpture",24,Short,1.5,Figurine,15,false
+Raku bowl,raku-bowl,Raku bowls,"tea bowl, chawan",36,Short,6,Bowl,16,true

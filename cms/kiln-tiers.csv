@@ -1,0 +1,6 @@
+Name,Slug,Shelves,Price,Booking service,Description
+Quarter shelf,quarter-shelf,0.25,16,Shared shelf firing,About 6 mugs
+Half shelf,half-shelf,0.5,28,Shared shelf firing,About 12 mugs or 2 dinner plates
+Full shelf,full-shelf,1,48,Full shelf firing,About 24 mugs or 4 dinner plates
+Half kiln,half-kiln,2.5,110,Half kiln firing,About 60 mugs or 10 dinner plates
+Full kiln,full-kiln,5,200,Full kiln firing,About 120 mugs or 21 dinner plates

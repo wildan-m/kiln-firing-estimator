@@ -1,0 +1,4 @@
+Name,Slug,Charge type,Amount,Description,Kiln effect,Order
+Glaze firing,glaze-firing,Percent,40,A second firing for glazed ware,Glaze,1
+Cone 10,cone-10,Percent,35,High fire at 2345 F in place of cone 6,Heat,2
+Rush,rush,Flat,25,Out of the kiln in 3 days,None,3
