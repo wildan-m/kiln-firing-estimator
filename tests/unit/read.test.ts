@@ -205,7 +205,7 @@ describe('settings', () => {
     ['Currency code', 'dollars', { currency: 'USD' }, 'Currency code "DOLLARS" is not a three letter code like USD, so USD is used.'],
     ['Booking URL', 'javascript:alert(1)', { bookingUrl: '' }, 'Booking URL "javascript:alert(1)" does not start with https://, so the booking button is hidden.'],
     ['Booking URL', 'book.studio.test', { bookingUrl: '' }, 'Booking URL "book.studio.test" does not start with https://, so the booking button is hidden.'],
-    ['Text number', '', { textNumber: '' }, 'Text number is blank, so "Text us a photo" is hidden.'],
+    ['Text number', '', { textNumber: '' }, 'Text number is blank, so the photo button is hidden.'],
   ])('keeps going when %s is %j', (field, value, expected, message) => {
     const result = change(field, value);
     expect(result.catalog?.settings).toMatchObject(expected);

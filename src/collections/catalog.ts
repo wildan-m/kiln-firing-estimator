@@ -48,6 +48,7 @@ export interface Settings {
   loadsTitle: string;
   loadsLine: string;
   textNumber: string;
+  photoButton: string;
   photoPrompt: string;
   photoMessage: string;
   entryHint: string;

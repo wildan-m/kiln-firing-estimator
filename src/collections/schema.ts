@@ -92,6 +92,7 @@ export const COLLECTIONS = {
       text('Several loads title'),
       text('Several loads line'),
       text('Text number'),
+      text('Photo button'),
       text('Photo prompt'),
       text('Photo message'),
       text('Entry hint'),

@@ -165,8 +165,9 @@ const readExtras = (root: ParentNode): { report: CollectionReport; items: Extra[
 /** Wording used only while the matching field in Estimator Settings is blank. */
 const BUILT_IN: Record<string, string> = {
   'Booking button': 'Book',
+  'Photo button': 'Text a photo',
   'Photo prompt': '"{piece}" is not on our price list yet.',
-  'Photo message': '{quantity} x {piece}',
+  'Photo message': '{pieces}',
 };
 
 const isCurrency = (code: string): boolean => {
@@ -203,7 +204,7 @@ const readSettings = (root: ParentNode): { report: CollectionReport; items: (Set
     }
     let textNumber = check.text('Text number');
     if (textNumber.replace(/\D/g, '').length < 5) {
-      check.fail(textNumber ? `Text number "${textNumber}" is not a phone number` : 'Text number is blank', '"Text us a photo" is hidden');
+      check.fail(textNumber ? `Text number "${textNumber}" is not a phone number` : 'Text number is blank', 'the photo button is hidden');
       textNumber = '';
     }
     if (shelfArea === null || shelvesPerKiln === null) return null;
@@ -216,6 +217,7 @@ const readSettings = (root: ParentNode): { report: CollectionReport; items: (Set
       bookingLine: wording('Booking line'),
       loadsTitle: wording('Several loads title'),
       loadsLine: wording('Several loads line'),
+      photoButton: wording('Photo button'),
       photoPrompt: wording('Photo prompt'),
       photoMessage: wording('Photo message'),
       entryHint: wording('Entry hint'),

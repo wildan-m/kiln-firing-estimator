@@ -1,0 +1,248 @@
+/*
+  Two materials and one glaze. Bare clay and white slip are the resting state,
+  cobalt glaze marks what is chosen, active or worth pressing.
+  Set --kiln-ink, --kiln-paper, --kiln-accent or --kiln-ground on the page to match another brand.
+*/
+[data-kiln-collection] { display: none; }
+
+.ke, .ke-dialog, .ke-check {
+  --ink: var(--kiln-ink, #2a1a13);
+  --paper: var(--kiln-paper, #f6f6f2);
+  --glaze: var(--kiln-accent, #1f429b);
+  --ground: var(--kiln-ground, #d5a98c);
+  --deep: color-mix(in srgb, var(--glaze), #000 30%);
+  --edge: color-mix(in srgb, var(--ground), var(--ink) 38%);
+  --ke-body: #e2b394;
+  --ke-open: #b27755;
+  color: var(--ink);
+  line-height: 1.35;
+}
+/* The bar at the bottom of small screens stays outside: some browsers pin fixed elements to a size container. */
+.ke-body { container-type: inline-size; }
+#kiln-estimator:not(.ke) { min-height: 36rem; }
+
+:is(.ke, .ke-dialog, .ke-check) :where(*) { box-sizing: border-box; }
+:is(.ke, .ke-dialog, .ke-check) :where(p, ul, ol, dl, dd, dt, h2, h3, figure, fieldset, blockquote):not(:where(.ke-intro *)) {
+  margin: 0; padding: 0; border: 0; list-style: none; font-size: inherit; line-height: inherit; min-width: 0;
+}
+:is(.ke, .ke-dialog, .ke-check) :where(button, input) { margin: 0; font: inherit; color: inherit; }
+.ke [hidden] { display: none !important; }
+:is(.ke, .ke-dialog, .ke-check) :focus-visible { outline: 3px solid var(--glaze); outline-offset: 2px; }
+.ke-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Drawings */
+.ke-clay { fill: var(--ke-body); }
+.ke-open { fill: var(--ke-open); }
+.ke-line { fill: none; }
+.ke-clay, .ke-open, .ke-line { stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+/* Layout */
+.ke-grid, .ke-inputs { display: grid; gap: 1.5rem; }
+.ke-grid { max-width: 92rem; margin: 0 auto; }
+.ke-inputs { gap: .625rem; align-content: start; min-width: 0; }
+
+/* Entry line */
+.ke-entry { display: flex; gap: .5rem; }
+.ke-entry input {
+  flex: 1; min-width: 0; height: 3.25rem; padding: 0 1rem; font-size: 1.125rem;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: .625rem;
+}
+.ke-entry input::placeholder { color: color-mix(in srgb, var(--ink) 68%, var(--paper)); opacity: 1; }
+.ke-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.375rem;
+  font-weight: 700; font-size: 1.0625rem; color: #fff; text-decoration: none; cursor: pointer;
+  background: var(--glaze); border: 0; border-radius: .625rem;
+  box-shadow: inset 0 2px 0 #ffffff40, inset 0 -.3rem 0 var(--deep); transition: background .15s;
+}
+.ke-button:hover { background: var(--deep); color: #fff; }
+.ke-button:active { translate: 0 1px; }
+
+/* One message line: promo, what was added, or what has no price yet */
+.ke-message { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; font-size: .9375rem; }
+.ke-message p { flex: 1; }
+.ke-promo:not(:empty)::before { content: ""; flex: none; width: .75rem; height: 1rem; border-radius: .2rem; background: linear-gradient(var(--glaze) 64%, var(--paper) 0); border: 1.5px solid var(--ink); }
+.ke-added { font-weight: 600; }
+.ke-ask { padding: .375rem .375rem .375rem .875rem; background: var(--paper); border-radius: .625rem; box-shadow: inset .3rem 0 0 var(--glaze); line-height: 1.25; }
+.ke-photo {
+  flex: none; display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .875rem; cursor: pointer;
+  font-weight: 700; font-size: .9375rem; color: var(--glaze); text-decoration: none; background: none; border: 2px solid; border-radius: .5rem;
+}
+.ke-photo:hover { color: #fff; background: var(--glaze); border-color: var(--glaze); }
+
+/* Piece tiles stand in a shallow glaze bath. Tapping one dips it. */
+.ke-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: .5rem; }
+.ke-tile {
+  display: flex; flex-direction: column; height: 6.125rem; overflow: hidden;
+  background: var(--paper); border-radius: .625rem; box-shadow: 0 .1875rem 0 var(--edge);
+}
+.ke-tile-add {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: .5rem .25rem .3rem; background: none; border: 0; cursor: pointer;
+}
+.ke-tile-add svg { flex: 1; width: 100%; min-height: 0; margin-bottom: .2rem; overflow: visible; transition: translate .2s; }
+.ke-tile-add:hover svg { translate: 0 -2px; }
+.ke .ke-tile button:focus-visible { outline-offset: -4px; border-radius: .5rem; }
+.ke-tile-name { font-size: .875rem; font-weight: 600; line-height: 1.15; }
+.ke-dip {
+  position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; height: .3rem;
+  color: #fff; background: var(--glaze); transition: height .3s cubic-bezier(.3, 1.5, .5, 1);
+}
+.ke-tile:hover .ke-dip { height: .55rem; }
+.ke-dip::before {
+  content: ""; position: absolute; inset: -.3rem 0 auto; height: .35rem; background: inherit;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 6' preserveAspectRatio='none'%3E%3Cpath d='M0 6V3q14-4 27 0t25 0 26-1 26 1v3z'/%3E%3C/svg%3E") 0 / 100% 100% no-repeat;
+}
+.ke-dip > * { visibility: hidden; }
+.ke-tile.ke-on .ke-dip { height: 2.05rem; }
+.ke-on .ke-dip > * { visibility: visible; }
+.ke-count { font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.ke-less, .ke-more { position: relative; width: 2.35rem; height: 100%; background: none; border: 0; cursor: pointer; }
+.ke-less:hover, .ke-more:hover { background: var(--deep); }
+.ke .ke-dip button:focus-visible { outline-color: #fff; }
+.ke-less::before, .ke-more::before, .ke-more::after { content: ""; position: absolute; inset: calc(50% - 1px) .75rem auto; height: 2px; background: currentcolor; border-radius: 1px; }
+.ke-more::after { rotate: 90deg; }
+
+/* Extras */
+.ke-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.25rem, 1fr)); gap: .5rem; }
+.ke-extra {
+  display: flex; align-items: center; gap: .5rem; min-height: 3rem; margin: 0; padding: .25rem .75rem; cursor: pointer;
+  font-weight: 600; line-height: 1.2; background: var(--paper); border-radius: .625rem; box-shadow: 0 .1875rem 0 var(--edge); transition: background .2s;
+}
+.ke-extra input { position: absolute; opacity: 0; }
+.ke-extra span { flex: 1; }
+.ke-extra small { display: block; font-weight: 400; font-size: .8125rem; }
+.ke-extra:hover { box-shadow: 0 .1875rem 0 var(--glaze); }
+.ke-extra:has(:checked) { color: #fff; background: var(--glaze); box-shadow: 0 .1875rem 0 var(--deep); }
+.ke-extra:has(:focus-visible) { outline: 3px solid var(--glaze); outline-offset: 2px; }
+
+/* The kiln */
+.ke-figure { --tall: min(28rem, (100cqw - 7.25rem) / .647); position: relative; display: grid; justify-items: center; align-self: start; }
+.ke-stage { position: relative; height: var(--tall); aspect-ratio: 366 / 566; margin-right: 7rem; }
+.ke-kiln { display: block; height: 100%; overflow: visible; }
+.ke-kiln path, .ke-kiln circle { stroke-linejoin: round; }
+.ke-brick { fill: #eddcc0; }
+.ke-mortar { fill: none; stroke: #b9946c; stroke-width: 1.3; }
+.ke-wall { fill: url(#ke-brick); stroke: var(--ink); stroke-width: 2.5; }
+.ke-arch { fill: none; stroke: #e2c79f; stroke-width: 23; stroke-dasharray: 16 2; }
+.ke-joints { stroke: #96714d; stroke-width: 25; stroke-dasharray: none; }
+.ke-steel { fill: #434b59; stroke: var(--ink); stroke-width: 2; }
+.ke-inside { fill: #38211a; }
+.ke-outline { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.ke-fire { opacity: 0; transition: opacity .8s; }
+.ke-lit .ke-fire { opacity: calc(.4 + .6 * var(--ke-fill)); }
+.ke-heat .ke-lit .ke-fire { opacity: calc(.85 + .15 * var(--ke-fill)); }
+.ke-hot { stop-color: #ffa63d; transition: stop-color .6s; }
+.ke-warm { stop-color: #d2491a; transition: stop-color .6s; }
+.ke-heat .ke-hot { stop-color: #ffe9a6; }
+.ke-heat .ke-warm { stop-color: #f5761a; }
+.ke-flames path { fill: #ffb84d; opacity: 0; transform-box: fill-box; transform-origin: bottom; transition: opacity .6s; }
+.ke-heat .ke-flames path { fill: #fff0bd; }
+.ke-lit .ke-flames path { opacity: 1; animation: ke-flicker 1.1s ease-in-out infinite alternate; }
+.ke-lit .ke-flames path:nth-child(2n) { animation-duration: .8s; }
+.ke-shelf-top { fill: #a58a74; stroke: var(--ink); stroke-width: 1.2; }
+.ke-shelf { fill: #f2e8d8; stroke: var(--ink); stroke-width: 1.5; }
+.ke-posts { fill: #c9b59b; stroke: var(--ink); stroke-width: 1.2; }
+.ke-coat { stop-color: color-mix(in srgb, var(--glaze), #5f8cff 28%); }
+.ke-bare { stop-color: #e2b394; }
+.ke-glaze .ke-kiln { --ke-body: url(#ke-dip); --ke-open: var(--deep); }
+.ke-level use { transition: transform .35s; animation: ke-drop .4s cubic-bezier(.3, 1.3, .5, 1); }
+.ke-level g:nth-of-type(1) { filter: brightness(.82); }
+.ke-level g:nth-of-type(2) { filter: brightness(.87); }
+.ke-level g:nth-of-type(3) { filter: brightness(.92); }
+.ke-level g:nth-of-type(4) { filter: brightness(.96); }
+@keyframes ke-drop { from { translate: 0 -40px; opacity: 0; } }
+@keyframes ke-flicker { from { transform: scaleY(.65); } to { transform: scaleY(1.1); } }
+
+.ke-stage figcaption { position: absolute; inset: auto 0 2.6%; height: 4.9%; display: grid; place-items: center; font-size: .875rem; font-weight: 600; color: #fff; }
+.ke-gauge { position: absolute; left: calc(100% + .5rem); top: 17.7%; bottom: 11.7%; width: 7rem; }
+.ke-track { position: absolute; inset: 0 auto 0 0; width: .75rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 1rem; }
+.ke-track b { position: absolute; inset: auto 0 0; height: calc(var(--ke-fill, 0) * 100%); background: var(--glaze); border-radius: 0 0 1rem 1rem; transition: height .5s; }
+.ke-track i { position: absolute; left: 100%; width: .4rem; height: 2px; margin-bottom: -1px; background: var(--ink); }
+.ke-gauge li { position: absolute; left: 1.25rem; translate: 0 50%; padding: 0 .375rem; font-size: .8125rem; font-weight: 500; line-height: 1.25; white-space: nowrap; border-radius: .25rem; }
+.ke-gauge .ke-now { font-weight: 700; color: #fff; background: var(--glaze); }
+.ke-empty { position: absolute; z-index: 1; top: 0; left: 0; min-height: 2rem; font-size: .875rem; }
+
+/* The firing ticket: a paper tag with a punched hole and a stub that tears off */
+.ke-ticket { position: relative; isolation: isolate; align-self: start; padding: 2.5rem 1.25rem 1.25rem; }
+.ke-ticket::before, .ke-ticket::after {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  clip-path: polygon(1.75rem 0, calc(100% - 1.75rem) 0, 100% 1.75rem, 100% 100%, 0 100%, 0 1.75rem);
+  background: radial-gradient(circle at 50% 1.25rem, var(--ground) .4rem, var(--ink) .45rem .52rem, var(--paper) .57rem);
+}
+.ke-ticket::before { translate: .3rem .3rem; background: var(--edge); }
+.ke-size { font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+.ke-price { font-weight: 800; font-size: 2.75rem; line-height: 1.1; text-wrap: balance; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ke-note { margin-top: .375rem !important; font-size: .875rem !important; }
+.ke-ticket h3 { margin-top: .875rem; font-size: 1rem; font-weight: 700; }
+.ke-lines { margin-top: .375rem !important; }
+.ke-lines > div { display: flex; justify-content: space-between; gap: .75rem; padding: .3rem 0; font-size: .9375rem; line-height: 1.25; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, var(--paper)); }
+.ke-lines dd { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ke-lines dt { font-weight: 400; }
+.ke-lines small { display: block; font-size: .8125rem; font-weight: 400; color: color-mix(in srgb, var(--ink) 78%, var(--paper)); }
+.ke-lines .ke-sum { border-top: 2px solid var(--ink); }
+.ke-sum dt, .ke-sum dd { font-weight: 700; }
+.ke-unpriced { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; font-size: .875rem; }
+.ke-unpriced p { flex: 1; overflow-wrap: anywhere; }
+.ke-link { min-height: 1.5rem; padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; background: none; border: 0; cursor: pointer; }
+.ke-stub { position: relative; display: grid; gap: .625rem; margin: 1rem -1.25rem -1.25rem; padding: .875rem 1.25rem 1.25rem; border-top: 2px dashed var(--edge); font-size: .9375rem; }
+.ke-stub::before, .ke-stub::after { content: ""; position: absolute; top: -.5rem; left: -.5rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--ground); }
+.ke-stub::after { left: auto; right: -.8rem; width: 1.3rem; }
+.ke-closed { padding: 1.5rem; font-size: 1.125rem; }
+
+/* Photo dialog */
+.ke-dialog { width: min(40rem, calc(100vw - 2rem)); max-width: none; padding: 1.75rem; background: var(--paper); border: 0; border-radius: .875rem; font-size: 1rem; }
+.ke-dialog[open] { display: grid; grid-template-columns: 15rem 1fr; gap: 1.75rem; align-items: center; }
+.ke-dialog::backdrop { background: #2a1a13b3; }
+.ke-dialog h2 { font-size: 1.625rem; font-weight: 800; line-height: 1.15; }
+.ke-dialog ol { margin: .75rem 0; padding-left: 1.25rem; list-style: decimal; display: grid; gap: .375rem; }
+.ke-dialog li { list-style: inherit; }
+.ke-dialog blockquote { margin: .5rem 0 .75rem; padding: .75rem .875rem; font-size: .9375rem; border-radius: .875rem .875rem .875rem .125rem; background: color-mix(in srgb, var(--ground) 45%, var(--paper)); }
+.ke-qr { display: block; width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: .625rem; }
+.ke-qr path { fill: #000; }
+.ke-close { position: absolute; top: .5rem; right: .5rem; width: 2.5rem; height: 2.5rem; background: none; border: 0; border-radius: .5rem; cursor: pointer; }
+.ke-close::before, .ke-close::after { content: ""; position: absolute; inset: calc(50% - 1px) .7rem auto; height: 2px; background: currentcolor; rotate: 45deg; }
+.ke-close::after { rotate: -45deg; }
+
+/* Content check for staff: plain on purpose */
+.ke-check { position: fixed; z-index: 99; inset: 0 0 0 auto; width: min(44rem, 100vw); padding: 1.25rem 1.5rem; overflow: auto; background: #fff; border-left: 2px solid var(--ink); font-size: .875rem; }
+.ke-check h2 { padding-right: 2.5rem; font-size: 1.375rem; font-weight: 700; }
+.ke-check .ke-problems { margin: .75rem 0; padding: .75rem 1rem .75rem 2rem; list-style: disc; font-weight: 600; background: #fff0c9; border-radius: .5rem; }
+.ke-problems li { list-style: inherit; }
+.ke-check summary { padding: .625rem 0 .25rem; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.ke-check table { width: 100%; border-collapse: collapse; }
+.ke-check :is(th, td) { padding: .3rem .75rem .3rem 0; text-align: left; vertical-align: top; border-top: 1px solid #ddd; }
+.ke-check td:nth-child(2) { white-space: nowrap; }
+
+.ke-bar { display: none; }
+
+@container (min-width: 46rem) {
+  .ke-grid { grid-template-columns: minmax(0, 1fr) 21rem; }
+  .ke-inputs { grid-row: 1 / span 2; }
+  .ke-figure { --tall: 21.5rem; }
+}
+@container (min-width: 73rem) {
+  .ke-grid { grid-template-columns: minmax(0, 35rem) auto clamp(18.5rem, 23.5cqw, 21rem); justify-content: space-between; }
+  .ke-inputs { grid-row: 1; }
+  .ke-figure { --tall: clamp(24rem, min(100svh - 6.25rem, (100cqw - 58rem) / .647), 37rem); }
+  .ke-price { font-size: clamp(2.25rem, 3.05cqw, 2.75rem); }
+  .ke-tile-name { font-size: clamp(.8125rem, 1cqw, .875rem); }
+}
+@media (max-width: 40rem) {
+  .ke-dialog[open] { grid-template-columns: 1fr; }
+  .ke-ask { flex-wrap: wrap; }
+  .ke-ask p { flex: 1 1 100%; }
+}
+@media (max-width: 51rem) {
+  .ke-bar:not([hidden]) {
+    position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; gap: .75rem;
+    padding: .625rem 1rem calc(.625rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 2px solid var(--ink);
+  }
+  .ke-bar p { flex: 1; font-size: .875rem; line-height: 1.2; }
+  .ke-bar strong { display: block; font-size: 1.1875rem; }
+  .ke-bar .ke-button { padding: 0 1rem; font-size: 1rem; }
+  .ke-level-mark { flex: none; width: 2rem; height: 2.625rem; border: 2px solid var(--ink); border-radius: 1rem 1rem .25rem .25rem; background: linear-gradient(to top, var(--glaze) calc(var(--ke-fill) * 100%), var(--ground) 0); }
+  body:has(.ke-bar:not([hidden])) { padding-bottom: 5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ke *, .ke *::before { animation: none !important; transition: none !important; }
+}

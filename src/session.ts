@@ -10,10 +10,13 @@ interface Session {
 const KEY = 'kiln-estimator';
 const EMPTY: Session = { load: [], extras: [], campaign: {} };
 
+const list = (value: unknown): string[] => (Array.isArray(value) ? value.filter((item) => typeof item === 'string') : []);
+
 /** Private browsing and locked-down browsers can refuse storage, so both directions fail quietly. */
 export function readSession(): Session {
   try {
-    return { ...EMPTY, ...(JSON.parse(sessionStorage.getItem(KEY) ?? '{}') as Partial<Session>) };
+    const { load, extras, campaign } = JSON.parse(sessionStorage.getItem(KEY) ?? '{}') as Partial<Session>;
+    return { load: list(load), extras: list(extras), campaign: { ...campaign } };
   } catch {
     return EMPTY;
   }
