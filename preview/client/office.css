@@ -1,0 +1,70 @@
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+
+/* Work pages of the preview: the studio's back room. Slip white, ruled lines, no decoration. */
+:root { --ink: #2a1a13; --slip: #f6f6f2; --clay: #d5a98c; --glaze: #1f429b; --deep: #162f6e; --rule: #cfc3b8; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--slip); font: 1rem/1.4 'Bricolage Grotesque Variable', 'Avenir Next', 'Segoe UI', sans-serif; }
+h1, h2, p, ul, blockquote { margin: 0; padding: 0; }
+h1 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: 1.1875rem; font-weight: 700; }
+a { color: var(--glaze); font-weight: 600; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--glaze); outline-offset: 1px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+body > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.5rem; padding: .75rem 1.5rem; background: var(--clay); }
+body > header p { flex: 1 1 24rem; font-size: .9375rem; }
+body > header nav { display: flex; gap: 1.25rem; }
+body > header a { color: var(--ink); }
+
+.tabs { display: flex; gap: .25rem; padding: 0 1.5rem; background: var(--clay); overflow-x: auto; }
+.tabs a { padding: .5rem 1rem; color: var(--ink); text-decoration: none; white-space: nowrap; border-radius: .5rem .5rem 0 0; }
+.tabs a:hover { background: #ffffff55; }
+.tabs [aria-current] { background: var(--slip); }
+
+main { padding: 0 1.5rem 1.5rem; }
+.actions { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: .5rem; padding: .625rem 0; background: var(--slip); }
+.actions p { margin-left: .75rem; font-size: .9375rem; }
+button { min-height: 2.25rem; padding: 0 1rem; font-weight: 600; background: #fff; border: 1.5px solid var(--ink); border-radius: .5rem; cursor: pointer; }
+button:hover { background: #ece2d9; }
+.primary { color: #fff; background: var(--glaze); border-color: var(--glaze); }
+.primary:hover { background: var(--deep); }
+
+.sheet { overflow-x: auto; border: 1.5px solid var(--ink); border-radius: .5rem; background: #fff; }
+.sheet table { width: 100%; border-collapse: collapse; }
+.sheet th { padding: .3rem .625rem; text-align: left; font-size: .875rem; font-weight: 700; white-space: nowrap; background: #ece2d9; }
+.sheet td { padding: 0; border-top: 1px solid var(--rule); }
+.sheet td + td { border-left: 1px solid var(--rule); }
+.sheet :is(input:not([type='checkbox']), select) { display: block; width: 100%; height: 2.0625rem; padding: 0 .625rem; font-size: .9375rem; background: none; border: 0; }
+.sheet td[data-type='text'] input { min-width: 9rem; }
+.sheet td[data-type='number'] input { min-width: 4.5rem; font-variant-numeric: tabular-nums; }
+.sheet td[data-type='option'] { width: 7.5rem; }
+.sheet td:is([data-field='Aliases'], [data-field='Description']) { width: 100%; }
+.sheet td:is([data-field='Aliases'], [data-field='Description']) input { min-width: 17rem; }
+.sheet td[data-type='switch'] { text-align: center; }
+.sheet :focus-visible { outline-offset: -3px; }
+input[type='checkbox'] { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--glaze); vertical-align: middle; }
+.remove { min-height: 2rem; font-size: .875rem; font-weight: 500; background: none; border: 0; border-radius: 0; }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: .375rem 1.25rem; }
+.fields .long { grid-column: span 2; }
+.fields label { display: block; font-size: .875rem; font-weight: 700; }
+.fields input:not([type='checkbox']) { width: 100%; height: 2.125rem; padding: 0 .625rem; font-size: .9375rem; background: #fff; border: 1.5px solid #8b7a6d; border-radius: .375rem; }
+.fields [type='checkbox'] { margin-top: .5rem; }
+
+.booking { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2.5rem; max-width: 72rem; padding-top: 2rem; }
+.booking section { display: grid; gap: .875rem; align-content: start; }
+.services { display: grid; gap: .5rem; list-style: none; }
+.services li { display: flex; justify-content: space-between; align-items: center; min-height: 3.25rem; padding: 0 1.125rem; font-size: 1.125rem; font-weight: 600; background: #fff; border: 1.5px solid var(--rule); border-radius: .625rem; }
+.services .chosen { color: #fff; background: var(--glaze); border-color: var(--glaze); }
+.services b { font-size: .9375rem; font-weight: 500; }
+.booking table { width: 100%; border-collapse: collapse; }
+.booking :is(th, td) { padding: .4rem 0; text-align: left; border-top: 1px solid var(--rule); }
+.booking tbody th { width: 40%; font-weight: 600; }
+.address { padding: .75rem .875rem; font: .9375rem/1.45 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; background: #fff; border: 1.5px solid var(--rule); border-radius: .5rem; }
+
+.phone { display: flex; justify-content: center; gap: 3rem; padding-top: 1.25rem; }
+.phone iframe { flex: none; width: calc(390px + 1.25rem); height: min(844px, calc(100vh - 5.75rem)); background: var(--clay); border: .625rem solid var(--ink); border-radius: 2rem; }
+.phone section { width: 22rem; padding-top: 3rem; display: grid; gap: .75rem; align-content: start; }
+.phone blockquote { padding: 1rem 1.125rem; font-size: 1.125rem; color: #fff; background: var(--glaze); border-radius: 1.25rem 1.25rem .25rem 1.25rem; }
+@media (max-width: 860px) { .fields .long { grid-column: auto; } .phone { flex-direction: column; align-items: center; } }

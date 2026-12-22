@@ -1,0 +1,18 @@
+<!--
+  Kiln firing estimator for Webflow: what goes where.
+  The steps with every field and attribute are in docs/webflow-setup.md.
+
+  1. Div Block, ID "kiln-estimator", where the estimator should show.
+     Put the page heading and one line of text inside it. The script keeps them at the top of the estimator.
+
+  2. Four Collection Lists anywhere on the same page, one per collection. On each list wrapper add the
+     custom attribute data-kiln-collection with one of these values:
+       pieces, kiln-tiers, extras, estimator-settings
+     Inside the Collection Item place one Div Block and bind its custom attributes to the fields.
+     The lists stay invisible, they only carry the content.
+
+  3. Code Embed directly after the Div Block from step 1. Paste the whole content of dist/embed.html.
+     `npm run build` writes that file from the two lines below, with the built code filled in.
+-->
+<style>/* kiln-estimator.css */</style>
+<script>/* kiln-estimator.js */</script>
