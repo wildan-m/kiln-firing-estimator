@@ -39,7 +39,7 @@ export function createTicket(
       h('p', { class: 'ke-size' }, title),
       h('p', { class: 'ke-price' }, formatRange(low, high, currency)),
       ...(note ? [h('p', { class: 'ke-note' }, note)] : []),
-      h('h3', {}, 'What is in this price'),
+      h('h2', {}, 'What is in this price'),
       h(
         'dl',
         { class: 'ke-lines' },

@@ -22,7 +22,7 @@
 #kiln-estimator:not(.ke) { min-height: 36rem; }
 
 :is(.ke, .ke-dialog, .ke-check) :where(*) { box-sizing: border-box; }
-:is(.ke, .ke-dialog, .ke-check) :where(p, ul, ol, dl, dd, dt, h2, h3, figure, fieldset, blockquote):not(:where(.ke-intro *)) {
+:is(.ke, .ke-dialog, .ke-check) :where(p, ul, ol, dl, dd, dt, h2, figure, fieldset, blockquote):not(:where(.ke-intro *)) {
   margin: 0; padding: 0; border: 0; list-style: none; font-size: inherit; line-height: inherit; min-width: 0;
 }
 :is(.ke, .ke-dialog, .ke-check) :where(button, input) { margin: 0; font: inherit; color: inherit; }
@@ -173,7 +173,7 @@
 .ke-size { font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
 .ke-price { font-weight: 800; font-size: 2.75rem; line-height: 1.1; text-wrap: balance; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .ke-note { margin-top: .375rem !important; font-size: .875rem !important; }
-.ke-ticket h3 { margin-top: .875rem; font-size: 1rem; font-weight: 700; }
+.ke-ticket h2 { margin-top: .875rem; font-size: 1rem; font-weight: 700; letter-spacing: 0; }
 .ke-lines { margin-top: .375rem !important; }
 .ke-lines > div { display: flex; justify-content: space-between; gap: .75rem; padding: .3rem 0; font-size: .9375rem; line-height: 1.25; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, var(--paper)); }
 .ke-lines dd { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }

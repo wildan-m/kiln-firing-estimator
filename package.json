@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node preview/server.ts",
+    "dev": "node --env-file-if-exists=.env preview/server.ts",
     "build": "vite build && node scripts/make-embed.ts",
     "size": "node scripts/size.ts",
     "lint": "eslint .",

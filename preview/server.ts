@@ -1,7 +1,7 @@
 import { createServer as createHttpServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { join, resolve } from 'node:path';
 import { build, createServer as createViteServer } from 'vite';
-import { makeEmbed, writeEmbed } from '../scripts/make-embed.ts';
+import { writeEmbed } from '../scripts/make-embed.ts';
 import { COLLECTION_KEYS, type CollectionKey } from '../src/collections/schema.ts';
 import { ContentStore } from './content.ts';
 import { renderBooking } from './pages/booking.ts';
@@ -62,7 +62,7 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
   const [, page = '', key = ''] = url.pathname.split('/');
 
   if (page === 'cms' && request.method === 'POST') await saveContent(key, request, response);
-  else if (page === '') send(response, 200, renderHome(store.all(), makeEmbed(), url.origin));
+  else if (page === '') send(response, 200, renderHome(store.all(), embed, url.origin));
   else if (page === 'cms' && isCollection(key)) send(response, 200, renderContentEditor(key, store, url.searchParams.get('done') ?? ''));
   else if (page === 'cms') redirect(response, '/cms/pieces');
   else if (page === 'phone') send(response, 200, renderPhone());
@@ -86,6 +86,9 @@ const vite = await createViteServer({
   server: { middlewareMode: true, ws: { server } },
 });
 
+/** What goes into the Code Embed on the live site. Kept in memory, so clearing dist never breaks the page. */
+let embed = '';
+
 /** Builds the widget with the production settings and again after every change, then reloads open pages. */
 async function watchWidget(): Promise<void> {
   const watcher = await build({ root, logLevel: 'warn', build: { watch: {} } });
@@ -94,7 +97,7 @@ async function watchWidget(): Promise<void> {
     watcher.on('event', (event) => {
       if (event.code === 'ERROR') console.error(event.error.message);
       if (event.code !== 'END') return;
-      writeEmbed();
+      embed = writeEmbed();
       // Vite keeps an unsent reload for the next visitor, who would lose what they just entered.
       if (vite.ws.clients.size) vite.ws.send({ type: 'full-reload' });
       ready();

@@ -1,7 +1,4 @@
-import { writeEmbed } from './make-embed.ts';
-
-/** One Webflow Code Embed holds up to 50,000 characters: https://webflow.com/updates/increased-custom-code-character-limit */
-const EMBED_LIMIT = 50_000;
+import { EMBED_LIMIT, writeEmbed } from './make-embed.ts';
 
 const size = writeEmbed().length;
 const share = ((size / EMBED_LIMIT) * 100).toFixed(1);
