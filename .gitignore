@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.working-copy/
+test-results/
+playwright-report/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.template
