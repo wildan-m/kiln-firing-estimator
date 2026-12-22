@@ -4,6 +4,16 @@ An instant price estimator for Fernhollow Clay Studio, a ceramics studio that fi
 inside a Webflow site and reads every price, size, fee, percentage and text from Webflow CMS collections, so the
 studio changes a price in the CMS and the page follows.
 
+## Walkthrough
+
+![Recorded walkthrough of the kiln firing estimator: tapping and typing pieces, the price range, the photo prompt, a price edit in the content editor and the phone view](docs/kiln-firing-estimator-walkthrough.gif)
+
+The recording taps and types a load, adds extras, splits a load over two kilns, asks for a photo of a piece without a
+price, hands over to the booking page, changes a price in the content editor, runs the content check and ends on the
+phone view. Every person and record in it is fictional test data.
+
+## What it does
+
 - **Tap or type.** Visitors tap pieces or type "3 large bowls and a teapot".
 - **Kiln meter.** A drawing of the kiln fills shelf by shelf with the actual pieces and names the size that fits:
   quarter shelf, half shelf, full shelf, half kiln, full kiln, or more than one kiln load.
